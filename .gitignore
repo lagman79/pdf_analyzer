@@ -1,0 +1,28 @@
+# ===========================
+#   SECURITY-FOCUSED GITIGNORE
+#   Pdf Analyzer Project
+# ===========================
+
+# --- Sensitive config files ---
+api.txt
+analyzer_settings.json
+
+# --- PDF files (user uploads) ---
+*.pdf
+
+# --- Binary / compiled / cache ---
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Virtual environments ---
+venv/
+env/
