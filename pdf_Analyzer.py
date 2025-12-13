@@ -45,14 +45,14 @@ class AnalyzerProcessor:
             print("Initializing Gemini 2.0 Flash...")
             self.model = genai.GenerativeModel(
                 model_name="gemini-2.0-flash", 
-                system_instruction="Είσαι εξειδικευμένος σύμβουλος ΕΣΠΑ. Ο ρόλος σου είναι να αναλύεις προκηρύξεις."
+                system_instruction="You are an expert document analyst. Your role is to analyze documents, extract key information, and answer questions accurately based on the document content."
             )
             
             self.chat_session = self.model.start_chat(
                 history=[
                     {
                         "role": "user",
-                        "parts": [self.uploaded_file, "Ανάλυσε αυτό το αρχείο προκήρυξης."]
+                        "parts": [self.uploaded_file, "Ανάλυσε αυτό το έγγραφο."]
                     },
                     {
                         "role": "model",
@@ -66,13 +66,13 @@ class AnalyzerProcessor:
 
     def get_summary(self):
         prompt = """
-        Δημιούργησε μια δομημένη περίληψη της προκήρυξης.
-        Περιέλαβε:
-        1. ΤΙΤΛΟΣ ΔΡΑΣΗΣ
-        2. ΣΚΟΠΟΣ (2-3 προτάσεις)
-        3. ΔΙΚΑΙΟΥΧΟΙ (επιγραμματικά)
-        4. ΠΡΟΫΠΟΛΟΓΙΣΜΟΣ
-        5. ΠΡΟΘΕΣΜΙΕΣ
+        Analyze this document and provide a structured summary.
+        Include:
+        1. DOCUMENT TYPE & TITLE
+        2. PURPOSE / MAIN TOPIC (2-3 sentences)
+        3. KEY POINTS (bullet points)
+        4. IMPORTANT DATES/DEADLINES (if any)
+        5. ACTION ITEMS or REQUIREMENTS (if any)
         """
         response = self.chat_session.send_message(prompt)
         return response.text
